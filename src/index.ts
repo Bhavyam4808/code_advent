@@ -20,7 +20,12 @@ const app= new App({
             await say(`ahmm You mean Bhavyam? <@${message.user}> `);
         }
     })
-    
+
+    app.message(/^(hi|hello|hey)\b/i, async ({ message, say })=>{
+        if("user" in message && message.user){
+            await say(`Hey <@${message.user}>! How's it going? 👋`);
+        }
+    })
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
